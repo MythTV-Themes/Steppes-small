@@ -2518,18 +2518,10 @@
         <area>0,0,100%,100%</area>
 
         <textarea name="timedate">
-            <area>0,0,0,0</area>
-        </textarea>
-
-        <textarea name="timedate">
             <area>0,0,500,38</area>
             <align>left,vcenter</align>
             <font>mysmallnarrowlabel</font>
             <cutdown>no</cutdown>
-        </textarea>
-
-        <textarea name="originalairdate">
-            <area>0,0,0,0</area>
         </textarea>
 
         <textarea name="originalairdate">
