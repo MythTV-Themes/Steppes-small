@@ -60,13 +60,14 @@
         </buttonlist>
 
         <textarea name="datetext">
-            <area>520,89,195,36</area>
+            <area>518,89,200,36</area>
             <font>mymediumnarrow</font>
             <align>center</align>
+            <cutdown>no</cutdown>
         </textarea>
 
         <buttonlist name="timelist">
-            <area>714,95,-30,30</area>
+            <area>714,90,-30,35</area>
             <layout>horizontal</layout>
             <arrange>spread</arrange>
             <buttonarea>0,0,100%,100%</buttonarea>
@@ -92,7 +93,7 @@
                         </fill>
                     </shape>
                     <textarea name="buttontext" from="basetextarea">
-                        <area>10,2,-10,-3</area>
+                        <area>10,2,-10,-2</area>
                         <font>mysmall</font>
                         <align>center</align>
                     </textarea>
@@ -397,7 +398,8 @@
         </group>
 
         <buttonlist name="schedules" from="scheduleList" />
-        <buttonlist name="groups" from="groupsList" />
+        <buttonlist name="groups" from="groupsList">
+        </buttonlist>
     </window>
 
     <!-- Home -> Setup -> Video -> Recording Priorities
@@ -911,11 +913,36 @@
             </textarea>
         </group>
 
-        <buttonlist name="alphabet" from="headingList" />
+        <buttonlist name="alphabet" from="groupsAlphabetList" />
 
-        <buttonlist name="shows" from="groupsList">
-            <scrollstyle>free</scrollstyle>
-            <wrapstyle>selection</wrapstyle>
+        <buttonlist name="shows" from="groupsList" shadow="alphabet">
+            <align>bottom,left</align>
+            <shadowalign>vcenter,left</shadowalign>
+
+            <statetype name="buttonitem">
+                <area>0,0,100%,100%</area>
+
+                <state name="shadow" from="inactive">
+                    <area>75,0,-20,72</area>
+                </state>
+                <state name="selectedshadow" from="selectedinactive">
+                    <area>85,0,100%,72</area>
+                </state>
+
+                <state name="inactive">
+                    <!-- Make inactive buttons disappear -->
+                    <area>0,0,0,0</area>
+
+                    <shape name="groupBorder">
+                        <area>0,0,0,0</area>
+                    </shape>
+
+                    <textarea name="buttontext">
+                        <area>0,0,0,0</area>
+                    </textarea>
+                </state>
+
+            </statetype>
         </buttonlist>
 
         <buttonlist name="times" from="scheduleList" />
